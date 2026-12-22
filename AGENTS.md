@@ -58,7 +58,7 @@ Markdown と AsciiDoc を入力とし、静的サイトを生成する汎用ジ�
 
 ## ビルドとテスト
 
-SDK は [global.json](global.json) で固定している（.NET 10）。テストは MSTest.Sdk と Microsoft.Testing.Platform。
+SDK は [global.json](global.json) で固定している（.NET 11）。テストは MSTest.Sdk と Microsoft.Testing.Platform。
 
 | 目的 | コマンド |
 | --- | --- |
