@@ -29,9 +29,8 @@
     },
     "dotnet-agent-skills": {
       "source": {
-        "source": "git",
-        "url": "https://github.com/aetos382/dotnet-skills.git",
-        "ref": "fix-lsp-servers-entry"
+        "source": "github",
+        "repo": "dotnet/skills"
       }
     }
   }
