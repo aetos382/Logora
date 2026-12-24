@@ -334,8 +334,9 @@ gh ruleset check --default   # main に効いている規則だけを見る
   `eng/*.sh` に置くと「どの環境でも同じスクリプトが動く」という原則を満たせない。
   手元で確かめたいときは devcontainer / Codespaces で `shellcheck` を直接叩く。
 - ビルド ログは artifact として残す。
-- **Actions はコミット SHA で固定する。** バージョン タグは可変で、後から別のコミットを指すよう付け替えられる余地があるため。
-  `<action>@<SHA> # <タグ>` の形で書き、更新するときはコメントのタグも合わせて直す。
+- **Actions はロックファイル（`.github/workflows/actions.lock`）で固定する。** バージョン タグは可変で、後から別のコミットを指すよう付け替えられる余地があるため。
+  `uses` は `<action>@<タグ>` の形で書く。`uses` を足す・変える・消すときは `gh actions-lock`（[gh-actions-lock](https://github.com/github/gh-actions-lock)）を実行し、ロックファイルを作り直す。手で編集しない。
+- **依存関係は Renovate で更新する。** 設定は [renovate.json](../../renovate.json) にあり、CI の `renovate-config` ジョブが検証する。devcontainer の features だけは Dependabot で更新する。
 
 ## 開発環境
 
@@ -364,7 +365,7 @@ ShellCheck は [.devcontainer/update-content.sh](../../.devcontainer/update-cont
 | `.devcontainer/update-content.sh` | コメントの参照先を `eng/*.sh` にした |
 | `.claude/install-plugins.ps1` | `source: git`（ブランチを指す marketplace）の分岐と、キーの存在確認を足した |
 | `PSScriptAnalyzerSettings.psd1` | `PSUseBOMForUnicodeEncodedFile` を除外する理由を `.editorconfig` に紐づけた |
-| `ci.yml` の `shellcheck` / `psscriptanalyzer` ジョブ | pathspec から dotfiles 固有の `*/.bash*` を落とし、checkout の SHA を他ジョブに揃え、`psscriptanalyzer` に対象 0 件のガードを足した |
+| `ci.yml` の `shellcheck` / `psscriptanalyzer` ジョブ | pathspec から dotfiles 固有の `*/.bash*` を落とし、`psscriptanalyzer` に対象 0 件のガードを足した |
 | `.githooks/block-commit-to-main.sh` | なし |
 | `.editorconfig` / `.gitattributes` | .NET 向けの項目を Logora 側だけが持つ |
 
