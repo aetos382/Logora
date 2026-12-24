@@ -37,12 +37,12 @@
 3. **テスト。** 新しい分岐にテストがあるか。テスト メソッドの概要コメントが、
    メソッド名の言い換えではなく「何を保証したいのか」を述べているか。
 4. **生成物の追随。** `packages.lock.json` が依存変更に追随しているか。新規プロジェクトが `Logora.slnx` に登録されているか。
-5. **規約。** [.editorconfig](../.editorconfig) / [.globalconfig](../.globalconfig) 違反。
+5. **規約。** [.editorconfig](../.editorconfig) / Aetos.Build.Sdk の [Aetos.Build.globalconfig](https://github.com/aetos382/msbuild-sdks/blob/main/Sources/Aetos.Build.Sdk/Shared/Aetos.Build.globalconfig) 違反。
 
 ## レビューで指摘しないこと
 
 - ビルド警告として既に出るもの。二重に指摘しない。
-- [.globalconfig](../.globalconfig) で `suggestion` や `silent` に落としている診断。
+- [Aetos.Build.globalconfig](https://github.com/aetos382/msbuild-sdks/blob/main/Sources/Aetos.Build.Sdk/Shared/Aetos.Build.globalconfig) で `suggestion` や `silent` に落としている診断。
 - 好みの問題。
 - PR の範囲外にある既存コードのリファクタリング提案。
 - コメントや識別子の英語化。このリポジトリのコメントとドキュメントは日本語で書く。

@@ -4,7 +4,7 @@ applyTo: '**/*.cs'
 
 # C# コードの指示
 
-書式と命名の正は [.editorconfig](../../.editorconfig) と [.globalconfig](../../.globalconfig) で、違反はビルド警告として出る。
+書式と命名の正は [.editorconfig](../../.editorconfig) と、Aetos.Build.Sdk の [Aetos.Build.globalconfig](https://github.com/aetos382/msbuild-sdks/blob/main/Sources/Aetos.Build.Sdk/Shared/Aetos.Build.globalconfig) で、違反はビルド警告として出る。
 以下は機械で検出できないことだけを挙げる。
 
 - `ImplicitUsings` は無効。`using` は明示する。

@@ -59,6 +59,7 @@ Markdown と AsciiDoc を入力とし、静的サイトを生成する汎用ジ�
 ## ビルドとテスト
 
 SDK は [global.json](global.json) で固定している（.NET 11）。テストは MSTest.Sdk と Microsoft.Testing.Platform。
+ビルドの共通設定は、MSBuild SDK の [Aetos.Build.Sdk](https://github.com/aetos382/msbuild-sdks/blob/main/Sources/Aetos.Build.Sdk/README.md) を [Directory.Build.props](Directory.Build.props) から読み込んで使う。
 
 | 目的 | コマンド |
 | --- | --- |
@@ -97,12 +98,12 @@ SDK は [global.json](global.json) で固定している（.NET 11）。テス�
 
 ## コーディング規約
 
-**規約の正は [.editorconfig](.editorconfig) と [.globalconfig](.globalconfig) である。**
+**規約の正は [.editorconfig](.editorconfig) と、Aetos.Build.Sdk の [Aetos.Build.globalconfig](https://github.com/aetos382/msbuild-sdks/blob/main/Sources/Aetos.Build.Sdk/Shared/Aetos.Build.globalconfig) である。**
 書式と命名の違反はビルド時の警告として出るので、それらの内容をここに書き写さない。
 以下は機械で検出できないことだけを挙げる。
 
 - `ImplicitUsings` は無効。`using` は明示する。
-- 自分のメンバーへのアクセスは `this.` または型名で修飾する（`.globalconfig` が警告として強制する）。
+- 自分のメンバーへのアクセスは `this.` または型名で修飾する（`Aetos.Build.globalconfig` が警告として強制する）。
 - 公開 API には XML ドキュメント コメントを日本語で書く（`GenerateDocumentationFile` が有効）。
 - コメントは日本語で書く。「なぜそうしたか」を書き、コードを読めば分かることは書かない。
 - **GitHub Actions のワークフローだけは英語で書く。** ジョブ名とステップ名がステータス チェックの
@@ -131,7 +132,7 @@ SDK は [global.json](global.json) で固定している（.NET 11）。テス�
 - ブランチ名は `<kind>/<issue 番号>-<短い英語スラッグ>`（例: `feat/12-markdig-mapping`）。
 - 改行は LF。[.gitattributes](.gitattributes) で強制している。
 - `git config --list` や `git config --get` は使わない。`git config list` と `git config get` を使う。
-- [.gitconfig](.gitconfig) にマージ ドライバーの定義がある。[.gitattributes](.gitattributes) の `merge=ours` がこれに依存するため、
+- [.gitconfig](.gitconfig) に、`main` への直接コミットを止める pre-commit hook の定義がある。
   クローン後に一度 `git config set --append include.path ../.gitconfig` を実行する（devcontainer では自動で入る）。
 - コミット メッセージは日本語。1 行目に要約を書き、理由が必要なら空行の後に続ける。
 

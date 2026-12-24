@@ -19,7 +19,7 @@ GitHub Codespaces を主開発環境とする。
 Codespace を作れば、.NET SDK・gh CLI・Claude Code CLI が入った状態で始められる。
 
 ローカルで作業する場合は .NET SDK が必要（必要なバージョンは [global.json](global.json) を参照）。
-クローン後に一度、マージ ドライバーと pre-commit hook の定義を取り込む。
+クローン後に一度、pre-commit hook の定義を取り込む。
 
 ```sh
 git config set --append include.path ../.gitconfig
