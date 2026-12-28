@@ -1,10 +1,6 @@
 <Project>
   <Sdk Name="Aetos.Build.Sdk" />
 
-  <PropertyGroup>
-    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" PrivateAssets="all" />
   </ItemGroup>
